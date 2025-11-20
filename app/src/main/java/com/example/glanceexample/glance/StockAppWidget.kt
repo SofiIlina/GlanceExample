@@ -14,6 +14,7 @@ import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
@@ -117,6 +118,7 @@ class StockAppWidget : GlanceAppWidget() { // Наследуемся от баз
     private fun Small(stateCount: Float) {
         Column(modifier = GlanceModifier
             .fillMaxSize()
+            .clickable { refreshPrice() }
             .background(GlanceTheme.colors.background)
             .padding(8.dp)) {
             StockDisplay(stateCount)
@@ -129,6 +131,7 @@ class StockAppWidget : GlanceAppWidget() { // Наследуемся от баз
             modifier = GlanceModifier
                 .fillMaxSize()
                 .cornerRadius(15.dp)
+                .clickable { refreshPrice() }
                 .background(GlanceTheme.colors.background)
                 .padding(8.dp)) {
             StockDisplay(stateCount)
@@ -143,15 +146,7 @@ class StockAppWidget : GlanceAppWidget() { // Наследуемся от баз
         }
     }
 
-
-//    @Composable
-//    fun GlanceContent() {
-//        Column(modifier = GlanceModifier
-//            .fillMaxSize()
-//            .background(GlanceTheme.colors.background)
-//            .padding(8.dp)
-//        ) {
-//            Text("Demo") // Текстовый элемент виджета
-//        }
-//    }
+    private fun refreshPrice() {
+        PriceDataRepo.update()
+    }
 }
